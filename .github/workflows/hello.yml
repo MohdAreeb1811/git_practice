@@ -4,5 +4,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      run: echo "Hello World"
-      run: echo "This is Github-Action"
+      - name: First Message
+        run: echo "Hello World"
+
+      - name: Second Message  
+        run: echo "This is Github-Action"
