@@ -22,9 +22,6 @@ jobs:
       - name: Second Message  
         run: echo "This is Github-Action"
 
-jobs:
-  test:
-    runs-on: ubuntu-latest
 
   report:
     needs: test
