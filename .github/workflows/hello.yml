@@ -1,0 +1,31 @@
+name: CI
+on:
+  push:
+    branches:
+      - ci/hello-action
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+jobs: 
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: List Files
+        run: ls
+      - name: First Message
+        run: echo "Hello World"
+
+      - name: Second Message  
+        run: echo "This is Github-Action"
+
+
+  report:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Person name
+        run: echo "It is triggered by  ${{github.actor}}"
